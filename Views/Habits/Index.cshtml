@@ -1,0 +1,44 @@
+@model List<HabitCard>
+@{
+    ViewData["Title"] = "My garden";
+    var watered = Model.Count(c => c.DoneToday);
+    var total = Model.Count;
+}
+
+<h1>My garden</h1>
+
+@if (total == 0)
+{
+    <div class="empty">
+        <p>Your garden is empty. Plant your first habit and water it every day to watch it grow.</p>
+        <a class="btn" asp-action="Create">Plant a habit</a>
+    </div>
+}
+else
+{
+    <p class="sub">@watered of @total watered today.</p>
+
+    <div class="garden">
+        @foreach (var c in Model)
+        {
+            <article class="bed @c.CssClass">
+                <a class="plant" asp-action="Details" asp-route-id="@c.Habit.Id" aria-label="Open @c.Habit.Name">@c.Emoji</a>
+                <div class="soil">
+                    <h2>@c.Habit.Name</h2>
+                    <p class="status">@c.Status</p>
+                    <p class="meta">Streak: @c.Streak days. Best: @c.Longest.</p>
+                    @if (c.DoneToday)
+                    {
+                        <span class="done">Watered</span>
+                    }
+                    else
+                    {
+                        <form asp-action="Complete" asp-route-id="@c.Habit.Id" method="post">
+                            <button class="btn water" type="submit">Water today</button>
+                        </form>
+                    }
+                </div>
+            </article>
+        }
+    </div>
+}

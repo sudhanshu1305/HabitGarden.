@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Habit Garden</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header class="top">
+        <a class="brand" asp-controller="Habits" asp-action="Index">Habit Garden</a>
+        <nav>
+            <a asp-controller="Habits" asp-action="Index">My garden</a>
+            <a asp-controller="Habits" asp-action="Stats">This week</a>
+            <a class="btn small" asp-controller="Habits" asp-action="Create">Plant a habit</a>
+        </nav>
+    </header>
+    <main>
+        @RenderBody()
+    </main>
+    <footer>Water every plant once a day. Skip a day and it starts to wilt.</footer>
+</body>
+</html>

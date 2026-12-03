@@ -1,0 +1,31 @@
+@model List<DayCount>
+@{
+    ViewData["Title"] = "This week";
+    int total = ViewBag.Total;
+    int max = Math.Max(total, 1);
+}
+
+<h1>This week</h1>
+
+@if (total == 0)
+{
+    <div class="empty">
+        <p>No plants yet, so there is nothing to chart.</p>
+        <a class="btn" asp-action="Create">Plant a habit</a>
+    </div>
+}
+else
+{
+    <p class="sub">Habits watered each day, out of @total.</p>
+    <div class="chart">
+        @foreach (var d in Model)
+        {
+            var pct = d.Count * 100 / max;
+            <div class="col">
+                <span class="num">@d.Count</span>
+                <div class="bar" style="height:@(pct)%"></div>
+                <span class="lbl">@d.Label</span>
+            </div>
+        }
+    </div>
+}

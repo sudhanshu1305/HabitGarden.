@@ -1,0 +1,26 @@
+@{
+    ViewData["Title"] = "Plant a habit";
+}
+
+<h1>Plant a habit</h1>
+
+@if (ViewBag.Error != null)
+{
+    <p class="error">@ViewBag.Error</p>
+}
+
+<form asp-action="Create" method="post" class="form">
+    <label for="name">Habit name</label>
+    <input id="name" name="name" maxlength="60" value="@ViewBag.Name" placeholder="Read 20 pages" required />
+
+    <label for="plant">Plant</label>
+    <select id="plant" name="plant">
+        @foreach (var p in HabitService.Blooms)
+        {
+            <option value="@p.Key">@p.Value @p.Key</option>
+        }
+    </select>
+
+    <button class="btn" type="submit">Plant it</button>
+    <a class="link" asp-action="Index">Cancel</a>
+</form>

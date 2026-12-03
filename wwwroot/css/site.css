@@ -1,0 +1,137 @@
+:root {
+  --mist: #dde8e0;
+  --paper: #f3f7f3;
+  --moss: #2d5a3d;
+  --soil: #5a3d2b;
+  --soil-dark: #46301f;
+  --water: #2f7fa3;
+  --bloom: #c2456b;
+  --ink: #1d2b22;
+  --muted: #55665b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--mist);
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+h1, h2, .brand { font-family: Georgia, "Times New Roman", serif; }
+h1 { font-size: 2.2rem; margin: 0 0 .25rem; }
+h2 { font-size: 1.25rem; margin: 1.5rem 0 .5rem; }
+
+.top {
+  display: flex; flex-wrap: wrap; gap: .75rem;
+  justify-content: space-between; align-items: center;
+  padding: .9rem 1.5rem;
+  background: var(--moss);
+}
+.brand { color: #fff; font-size: 1.4rem; text-decoration: none; }
+.top nav { display: flex; gap: 1.1rem; align-items: center; }
+.top nav a { color: #e6f1e8; text-decoration: none; }
+.top nav a:hover { text-decoration: underline; }
+
+main { max-width: 1000px; margin: 0 auto; padding: 1.75rem 1.25rem 3rem; }
+footer { text-align: center; color: var(--muted); padding: 1rem; font-size: .9rem; }
+
+.sub, .meta { color: var(--muted); margin: .2rem 0 1rem; }
+.meta { margin: .15rem 0 .6rem; font-size: .92rem; }
+
+.btn {
+  display: inline-block; border: 0; cursor: pointer;
+  background: var(--moss); color: #fff;
+  padding: .6rem 1.1rem; border-radius: 6px;
+  font: inherit; text-decoration: none;
+}
+.btn:hover { filter: brightness(1.12); }
+.btn.small { padding: .35rem .8rem; background: #fff; color: var(--moss); }
+.btn.water { background: var(--water); }
+.btn.danger { background: #a33a3a; margin-top: 2rem; }
+.btn:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--bloom); outline-offset: 2px;
+}
+.link { color: var(--moss); }
+
+/* Garden beds: the plant sits on top of its own plot of soil */
+.garden {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem 1.25rem;
+  margin-top: 1.5rem;
+}
+.bed { display: flex; flex-direction: column; }
+.plant {
+  font-size: 4.5rem; line-height: 1; text-align: center;
+  text-decoration: none; padding: .5rem 0 0;
+  transition: transform .2s;
+}
+.plant:hover { transform: translateY(-4px); }
+.soil {
+  background: var(--soil);
+  color: #f6ece3;
+  border-radius: 6px 6px 28px 28px;
+  padding: 1rem 1.1rem 1.2rem;
+  border-top: 6px solid var(--soil-dark);
+}
+.soil h2 { margin: 0 0 .15rem; font-size: 1.15rem; }
+.soil .status { margin: 0; font-weight: bold; }
+.soil .meta { color: #d9c5b5; }
+.done { display: inline-block; padding: .55rem 0; font-weight: bold; color: #bfe3c7; }
+
+.bed.wilting .plant, .detail.wilting .big-plant { filter: saturate(.5); transform: rotate(-8deg); }
+.bed.withered .plant, .detail.withered .big-plant { filter: grayscale(.8); opacity: .75; }
+.bed.wilting .soil, .bed.withered .soil { background: #4e4036; }
+
+.empty {
+  background: var(--paper); border-radius: 8px;
+  padding: 2rem; margin-top: 1.5rem; max-width: 520px;
+}
+
+/* Forms */
+.form { display: grid; gap: .5rem; max-width: 420px; margin-top: 1rem; }
+.form label { font-weight: bold; margin-top: .5rem; }
+.form input, .form select {
+  padding: .6rem; border: 1px solid #9db3a3; border-radius: 6px;
+  font: inherit; background: #fff;
+}
+.form .btn { margin-top: 1rem; justify-self: start; }
+.error { background: #f7dcdc; color: #7a2323; padding: .6rem .9rem; border-radius: 6px; max-width: 420px; }
+
+/* Details page */
+.detail {
+  display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap;
+  background: var(--paper); border-radius: 8px; padding: 1.5rem; margin-top: 1rem;
+}
+.big-plant { font-size: 6rem; line-height: 1; }
+.status { font-weight: bold; margin: 0; }
+
+.calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; max-width: 420px; }
+.day {
+  text-align: center; padding: .55rem 0; border-radius: 6px;
+  background: #c9d8ce; color: var(--muted); font-size: .9rem;
+}
+.day.on { background: var(--moss); color: #fff; font-weight: bold; }
+
+/* Weekly chart */
+.chart {
+  display: flex; gap: .75rem; align-items: flex-end;
+  height: 240px; margin-top: 1.25rem; padding: 0 .25rem;
+  max-width: 560px;
+}
+.col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+.bar { width: 100%; background: var(--moss); border-radius: 6px 6px 0 0; min-height: 4px; }
+.num { font-weight: bold; margin-bottom: .2rem; }
+.lbl { margin-top: .35rem; color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 520px) {
+  h1 { font-size: 1.8rem; }
+  .top { padding: .75rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plant { transition: none; }
+  .plant:hover { transform: none; }
+}

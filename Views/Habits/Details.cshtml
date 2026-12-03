@@ -1,0 +1,40 @@
+@model HabitCard
+@{
+    ViewData["Title"] = Model.Habit.Name;
+    var today = HabitService.Today;
+}
+
+<a class="link" asp-action="Index">Back to garden</a>
+
+<section class="detail @Model.CssClass">
+    <div class="big-plant">@Model.Emoji</div>
+    <div>
+        <h1>@Model.Habit.Name</h1>
+        <p class="status">@Model.StageName. @Model.Status.</p>
+        <p class="meta">Streak: @Model.Streak days. Best: @Model.Longest days. Planted @Model.Habit.CreatedOn.ToString("dd MMM yyyy").</p>
+        @if (!Model.DoneToday)
+        {
+            <form asp-action="Complete" asp-route-id="@Model.Habit.Id" method="post">
+                <button class="btn water" type="submit">Water today</button>
+            </form>
+        }
+    </div>
+</section>
+
+<h2>Last 28 days</h2>
+<div class="calendar">
+    @for (int i = 27; i >= 0; i--)
+    {
+        var d = today.AddDays(-i);
+        var on = Model.DoneDays.Contains(d);
+        var label = d.ToString("dd MMM");
+        <span class="day @(on ? "on" : "")" title="@label">@d.Day</span>
+    }
+</div>
+
+<h2>Growth stages</h2>
+<p class="meta">Seed at 0 days, sprout from 1, young plant from 4, bloom from 10, full tree from 21.</p>
+
+<form asp-action="Delete" asp-route-id="@Model.Habit.Id" method="post" onsubmit="return confirm('Remove this plant and its history?');">
+    <button class="btn danger" type="submit">Remove plant</button>
+</form>
