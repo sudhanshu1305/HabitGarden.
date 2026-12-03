@@ -78,7 +78,7 @@ HabitGarden/
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/HabitGarden.git
+git clone https://github.com/sudhanshu1305/HabitGarden.git
 ```
 
 2. Open the project folder:
