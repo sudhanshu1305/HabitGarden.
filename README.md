@@ -1,44 +1,135 @@
-# Habit Garden (ASP.NET Core MVC, C#)
+# 🌱 HabitGarden – Smart Habit Tracker
 
-Every habit is a plant. Water it once a day and it grows (seed, sprout, young plant, bloom, tree).
-Skip days and it wilts, then withers.
+**Grow Better Habits, One Day at a Time.**
 
-## Run it in VS Code
+HabitGarden is a web-based habit tracking application developed using **ASP.NET Core MVC and C#**. It helps users build consistent daily habits by turning habit tracking into a gardening experience.
 
-1. Install the **.NET 8 SDK** (or newer): https://dotnet.microsoft.com/download
-2. In VS Code, install the **C# Dev Kit** extension.
-3. Open this folder (`File > Open Folder > HabitGarden`).
-4. Open a terminal (`Ctrl + ~`) and run:
+Each habit is represented as a plant that grows when users complete their daily activities. The application tracks progress, daily streaks and weekly statistics.
 
-       dotnet restore
-       dotnet run
+## ✨ Features
 
-5. Open the URL printed in the terminal (for example http://localhost:5000) in your browser.
+- **My Garden Dashboard:** View and manage all your habits in one place.
+- **Create New Habits:** Add habits you want to develop.
+- **Daily Habit Tracking:** Water your plants to mark habits as completed.
+- **Plant Growth System:** Watch plants grow through different stages based on your consistency.
+- **Habit Details:** View individual habit progress and a 28-day calendar.
+- **Weekly Statistics:** View your weekly habit activity through a bar chart.
+- **Progress Tracking:** Monitor streaks and identify missed days.
 
-The SQLite database (`habitgarden.db`) is created automatically on first run.
-To reset everything, stop the app and delete that file.
+## 🌿 Plant Growth System
 
-## Pages
-- My garden (`/`): all plants, with a Water today button
-- Plant a habit (`/Habits/Create`)
-- Plant details (`/Habits/Details/1`): 28-day calendar, remove plant
-- This week (`/Habits/Stats`): bar chart of habits watered per day
+| Streak | Growth Stage |
+|---|---|
+| 0 days | 🌰 Seed |
+| 1–3 days | 🌱 Sprout |
+| 4–9 days | 🪴 Young Plant |
+| 10–20 days | 🌸 Bloom |
+| 21+ days | 🌳 Tree |
 
-## Growth rules
-- Streak 0 = seed, 1-3 = sprout, 4-9 = young plant, 10-20 = bloom, 21+ = tree
-- Not watered for 2-3 days = wilting; 4+ days = withered
+Plants also show wilting and withering states when habits are missed.
 
-## AWT concepts used (useful for viva)
-- ASP.NET Core **MVC**: Models, Views (Razor), Controllers
-- **Entity Framework Core** with SQLite (code-first, one-to-many: Habit has many HabitLogs)
-- **Dependency injection** (AppDbContext and HabitService are injected into the controller)
-- **Razor** syntax and tag helpers (`asp-action`, `asp-route-id`)
-- **Routing** (`{controller=Habits}/{action=Index}/{id?}`) and anti-forgery tokens on POST forms
+## 🛠️ Technologies Used
 
-## Project layout
-- `Models/` Habit, HabitLog, view models
-- `Data/AppDbContext.cs` database context
-- `Services/HabitService.cs` streak, growth stage and wilting logic
-- `Controllers/HabitsController.cs` all actions
-- `Views/Habits/` Index, Create, Details, Stats
-- `wwwroot/css/site.css` styling
+- **Programming Language:** C#
+- **Framework:** ASP.NET Core MVC
+- **Frontend:** HTML, CSS, Razor Views
+- **Database:** SQLite
+- **ORM:** Entity Framework Core
+- **Development Environment:** Visual Studio Code / GitHub Codespaces
+
+## 📂 Project Structure
+
+```text
+HabitGarden/
+│
+├── Controllers/
+│   └── HabitsController.cs
+│
+├── Data/
+│   └── AppDbContext.cs
+│
+├── Models/
+│   ├── Habit.cs
+│   └── ViewModels.cs
+│
+├── Services/
+│   └── HabitService.cs
+│
+├── Views/
+│   ├── Habits/
+│   └── Shared/
+│
+├── wwwroot/
+│   └── css/
+│
+├── Program.cs
+└── HabitGarden.csproj
+```
+
+## ⚙️ How to Run the Project
+
+### Prerequisites
+- .NET 8 SDK or compatible newer SDK
+- Visual Studio Code
+- C# Dev Kit extension (recommended)
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/YOUR-USERNAME/HabitGarden.git
+```
+
+2. Open the project folder:
+
+```bash
+cd HabitGarden
+```
+
+3. Restore dependencies:
+
+```bash
+dotnet restore
+```
+
+4. Run the application:
+
+```bash
+dotnet run
+```
+
+5. Open the local URL displayed in the terminal.
+
+For GitHub Codespaces, use:
+
+```bash
+dotnet run --urls http://0.0.0.0:5000
+```
+
+The SQLite database (`habitgarden.db`) is created automatically when the application starts for the first time.
+
+## 🧠 Concepts Implemented
+
+- Model-View-Controller (MVC) Architecture
+- Object-Oriented Programming in C#
+- Entity Framework Core
+- SQLite Database Integration
+- Dependency Injection
+- Razor Views and Tag Helpers
+- Routing and Form Handling
+- Habit Streak and Growth Logic
+
+## 🎯 Project Objective
+
+The main objective of HabitGarden is to encourage users to develop positive daily habits through a simple and interactive tracking system. It combines habit management with a plant growth concept to make consistency more engaging.
+
+## 👨‍💻 Author
+
+**Sudhanshu Funde**
+
+MCA Student | Aspiring Data & IT Professional
+
+---
+
+⭐ If you find this project useful, consider giving the repository a star.
